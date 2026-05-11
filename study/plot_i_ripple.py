@@ -7,7 +7,7 @@ from wave_utils import make_square_wave, make_sine_wave, setup_spines, setup_xti
 mpl.rcParams['font.family'] = 'Hiragino Sans'
 
 
-def plot_i_ripple(V0=1.0, T=2.0, L=2.0, output="i_ripple.png"):
+def plot_i_ripple(V0=100.0, T=0.02, L=0.01, output="i_ripple.png"):
     t, v_sq = make_square_wave(V0, T)
     _, v_sin = make_sine_wave(V0, T)
     v_ripple = v_sq - v_sin

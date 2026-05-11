@@ -5,8 +5,8 @@ from wave_utils import make_pwm_components, setup_spines, setup_xticks, add_time
 mpl.rcParams['font.family'] = 'Hiragino Sans'
 
 
-def plot_pwm_with_sine(V0=1.0, T=2.0, N=9, output="pwm_wave.png"):
-    t, v_pwm, v_triangle, v_sine_ref = make_pwm_components(V0, T, N)
+def plot_pwm_with_sine(V0=100.0, T=0.02, N=21, m=0.8, output="pwm_wave.png"):
+    t, v_pwm, v_triangle, v_sine_ref = make_pwm_components(V0, T, N, m)
 
     _, ax = plt.subplots(figsize=(8, 4))
     ax.plot(t, v_pwm,      linewidth=1.5, color='red',  label='$v_{\\mathrm{PWM}}$')

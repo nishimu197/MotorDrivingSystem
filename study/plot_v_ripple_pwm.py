@@ -6,7 +6,7 @@ from wave_utils import make_pwm_components, setup_spines, setup_xticks, add_time
 mpl.rcParams['font.family'] = 'Hiragino Sans'
 
 
-def plot_v_ripple_pwm(V0=1.0, T=2.0, N=9, m=1.0, output="v_ripple_pwm.png"):
+def plot_v_ripple_pwm(V0=100.0, T=0.02, N=21, m=0.8, output="v_ripple_pwm.png"):
     t, v_pwm, _, v_sine_ref = make_pwm_components(V0, T, N, m)
     v_ripple = v_pwm - v_sine_ref
 

@@ -6,7 +6,7 @@ from wave_utils import make_square_wave, make_sine_wave, setup_spines, setup_xti
 mpl.rcParams['font.family'] = 'Hiragino Sans'
 
 
-def plot_square_with_sine(V0=1.0, T=2.0, output="square_wave.png"):
+def plot_square_with_sine(V0=100.0, T=0.02, output="square_wave.png"):
     t, v = make_square_wave(V0, T)
     t_sin, v_sin = make_sine_wave(V0, T)
 

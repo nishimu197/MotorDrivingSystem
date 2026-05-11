@@ -1,12 +1,13 @@
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+import numpy as np
 from scipy.integrate import cumulative_trapezoid
 from wave_utils import make_pwm_components, setup_spines, setup_xticks, add_time_arrow
 
 mpl.rcParams['font.family'] = 'Hiragino Sans'
 
 
-def plot_i_ripple_pwm(V0=1.0, T=2.0, N=9, m=1.0, L=2.0, output="i_ripple_pwm.png"):
+def plot_i_ripple_pwm(V0=100.0, T=0.02, N=21, m=0.8, L=0.01, output="i_ripple_pwm.png"):
     t, v_pwm, _, v_sine_ref = make_pwm_components(V0, T, N, m)
     v_ripple = v_pwm - v_sine_ref
 
@@ -20,7 +21,8 @@ def plot_i_ripple_pwm(V0=1.0, T=2.0, N=9, m=1.0, L=2.0, output="i_ripple_pwm.png
     setup_spines(ax)
     setup_xticks(ax, T)
 
-    ax.set_ylim(-0.06, 0.06)
+    i_max = np.max(np.abs(i_ripple))
+    ax.set_ylim(-1.3 * i_max, 1.3 * i_max)
     ax.grid(True, linestyle="--", alpha=0.5)
 
     ax.set_ylabel("$i_{\\mathrm{ripple}}$", rotation=0, labelpad=40)
