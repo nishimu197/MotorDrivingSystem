@@ -13,6 +13,7 @@ def plot_i_ripple_pwm(V0=100.0, T=0.02, N=21, m=0.8, L=0.01, output="i_ripple_pw
 
     # i_ripple(t) = (1/L) * integral_0^t v_ripple(tau) dtau
     i_ripple = cumulative_trapezoid(v_ripple, t, initial=0) / L
+    i_ripple -= np.trapezoid(i_ripple, t) / (t[-1] - t[0])
 
     _, ax = plt.subplots(figsize=(8, 4))
     ax.plot(t, i_ripple, linewidth=1.5, color='black', label='$i_{\\mathrm{ripple}}$')

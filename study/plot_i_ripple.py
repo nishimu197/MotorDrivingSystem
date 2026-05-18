@@ -14,6 +14,7 @@ def plot_i_ripple(V0=100.0, T=0.02, L=0.01, output="i_ripple.png"):
 
     # i_ripple(t) = (1/L) * integral_0^t v_ripple(tau) dtau
     i_ripple = cumulative_trapezoid(v_ripple, t, initial=0) / L
+    i_ripple -= np.trapezoid(i_ripple, t) / (t[-1] - t[0])
 
     _, ax = plt.subplots(figsize=(8, 4))
     ax.plot(t, i_ripple, linewidth=2, color='black', label='$i_{\\mathrm{ripple}}$')
