@@ -11,7 +11,7 @@ def make_square_wave(V0, T, cycles=1):
 
 def make_sine_wave(V0, T, cycles=1):
     t = np.linspace(0, cycles * T, 1000)
-    v = 3 / 2 * V0 * np.sin(2 * np.pi / T * t)
+    v = 4 * V0 / np.pi * np.sin(2 * np.pi / T * t)
     return t, v
 
 
