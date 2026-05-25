@@ -4,7 +4,7 @@ from scipy.integrate import cumulative_trapezoid
 from wave_utils import make_square_wave, make_sine_wave, make_pwm_components
 
 
-def export_output_a(V0=100.0, T=0.02, L=0.01, output="output_a.csv"):
+def export_output_a(V0=100, T=0.02, L=0.01, output="output_a.csv"):
     t, v_sq = make_square_wave(V0, T)
     _, v_sin = make_sine_wave(V0, T)
     v_ripple = v_sq - v_sin
@@ -19,7 +19,7 @@ def export_output_a(V0=100.0, T=0.02, L=0.01, output="output_a.csv"):
     print(f"{output} に保存しました ({len(t)} 行)")
 
 
-def export_output_b(V0=100.0, T=0.02, N=21, m=0.8, L=0.01, output="output_b.csv"):
+def export_output_b(V0=100 * 4 / np.pi, T=0.02, N=21, m=0.8, L=0.01, output="output_b.csv"):
     t, v_pwm, v_triangle, v_sine_ref = make_pwm_components(V0, T, N, m)
     v_ripple = v_pwm - v_sine_ref
     i_ripple = cumulative_trapezoid(v_ripple, t, initial=0) / L

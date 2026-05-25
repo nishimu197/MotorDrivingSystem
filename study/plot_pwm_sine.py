@@ -1,11 +1,12 @@
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+import numpy as np
 from wave_utils import make_pwm_components, setup_spines, setup_xticks, add_time_arrow
 
 mpl.rcParams['font.family'] = 'Hiragino Sans'
 
 
-def plot_pwm_with_sine(V0=100.0, T=0.02, N=21, m=0.8, output="pwm_wave.png"):
+def plot_pwm_with_sine(V0=100 * 4 / np.pi, T=0.02, N=21, m=1.0, output="pwm_wave.png"):
     t, v_pwm, v_triangle, v_sine_ref = make_pwm_components(V0, T, N, m)
 
     _, ax = plt.subplots(figsize=(8, 4))
